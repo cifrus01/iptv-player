@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Фоновый круг -->
+  <circle cx="256" cy="256" r="256" fill="#000000"/>
+  
+  <!-- Телевизор -->
+  <rect x="96" y="128" width="320" height="240" rx="16" fill="#FFFFFF"/>
+  
+  <!-- Экран -->
+  <rect x="112" y="144" width="288" height="208" rx="8" fill="#000000"/>
+  
+  <!-- Кнопки управления -->
+  <circle cx="256" cy="400" r="24" fill="#FFFFFF"/>
+  <circle cx="192" cy="400" r="24" fill="#FFFFFF"/>
+  <circle cx="320" cy="400" r="24" fill="#FFFFFF"/>
+  
+  <!-- Антенна -->
+  <path d="M256 96 L256 128" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M192 128 L320 128" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+</svg> 
