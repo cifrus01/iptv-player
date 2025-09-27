@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPTV Web Player</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link href="https://unpkg.com/video.js@8/dist/video-js.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">IPTV Web Player</div>
+      <div class="controls">
+        <label class="preset">
+          <span>Провайдер</span>
+          <select id="presetSelect">
+            <option value="custom">Custom URL</option>
+            <option value="provider1">Провайдер 1</option>
+            <option value="provider2">Провайдер 2</option>
+          </select>
+        </label>
+        <label class="url-input">
+          <span>Playlist URL</span>
+          <input id="playlistUrlInput" type="url" placeholder="https://.../playlist.m3u or .m3u8" />
+        </label>
+        <button id="loadBtn" class="primary">Загрузить</button>
+        <label for="playlistFileInput" class="file-btn">Загрузить файл .m3u/.m3u8</label>
+        <input id="playlistFileInput" type="file" accept=".m3u,.m3u8,.txt" hidden />
+      </div>
+    </header>
+
+    <div id="statusBar" class="status-bar" aria-live="polite"></div>
+
+    <main class="app-main">
+      <aside class="sidebar">
+        <div class="sidebar-header">Каналы</div>
+        <div id="channelList" class="channel-list"></div>
+      </aside>
+      <section class="content">
+        <div class="player-wrapper">
+          <video
+            id="videoPlayer"
+            class="video-js vjs-default-skin vjs-big-play-centered"
+            controls
+            preload="auto"
+            playsinline
+          ></video>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Pure JS + Video.js + Hls.js. Все данные остаются в вашем браузере.</span>
+    </footer>
+
+    <script src="https://unpkg.com/video.js@8/dist/video.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" defer></script>
+    <script type="module" src="./app.js" defer></script>
+  </body>
+  </html>
+
