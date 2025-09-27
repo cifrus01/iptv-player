@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPTV Web Player</title>
+    
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">📺 IPTV Player</h1>
+            <div class="header-controls">
+                <button id="settingsBtn" class="btn btn-secondary">⚙️ Настройки</button>
+                <button id="vodBtn" class="btn btn-secondary">🎬 VOD</button>
+            </div>
+        </header>
+
+        <!-- Settings Modal -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Настройки провайдера</h2>
+                    <button id="closeSettings" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="providerForm">
+                        <div class="form-group">
+                            <label for="playlistUrl">URL плейлиста:</label>
+                            <input type="url" id="playlistUrl" placeholder="http://example.com/playlist.m3u8" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vodUrl">URL VOD (опционально):</label>
+                            <input type="url" id="vodUrl" placeholder="http://example.com/vod.m3u8">
+                        </div>
+                        <div class="form-group">
+                            <label for="epgUrl">URL EPG (опционально):</label>
+                            <input type="url" id="epgUrl" placeholder="http://example.com/epg.xml.gz">
+                        </div>
+                        <div class="form-group">
+                            <label for="providerType">Тип провайдера:</label>
+                            <select id="providerType">
+                                <option value="auto">Автоопределение</option>
+                                <option value="provider1">Провайдер 1 (248on.com)</option>
+                                <option value="provider2">Провайдер 2 (goodstreem.org)</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Сохранить</button>
+                            <button type="button" id="loadDefaults" class="btn btn-secondary">Загрузить по умолчанию</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="video-container">
+                    <video
+                        id="videoPlayer"
+                        class="video-js vjs-default-skin"
+                        controls
+                        preload="auto"
+                        data-setup="{}"
+                    >
+                        <p class="vjs-no-js">
+                            Для просмотра видео включите JavaScript и используйте современный браузер.
+                        </p>
+                    </video>
+                </div>
+            </section>
+
+            <!-- Channels Section -->
+            <section class="channels-section">
+                <div class="channels-header">
+                    <h2>Каналы</h2>
+                    <div class="channels-controls">
+                        <input type="text" id="channelSearch" placeholder="Поиск каналов..." class="search-input">
+                        <button id="refreshChannels" class="btn btn-small">🔄</button>
+                    </div>
+                </div>
+                <div class="channels-list" id="channelsList">
+                    <div class="loading">Загрузка каналов...</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- VOD Modal -->
+        <div id="vodModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>VOD Каталог</h2>
+                    <button id="closeVod" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="vod-content">
+                        <div class="loading">Загрузка VOD контента...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.4.12/dist/hls.min.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/parsers/m3u-parser.js"></script>
+    <script src="js/components/player.js"></script>
+    <script src="js/components/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

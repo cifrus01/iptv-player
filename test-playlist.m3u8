@@ -1,0 +1,7 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="test1" tvg-name="Test Channel 1" tvg-logo="https://via.placeholder.com/100x100/007bff/ffffff?text=TC1" group-title="Test",Test Channel 1
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4
+#EXTINF:-1 tvg-id="test2" tvg-name="Test Channel 2" tvg-logo="https://via.placeholder.com/100x100/28a745/ffffff?text=TC2" group-title="Test",Test Channel 2
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4
+#EXTINF:-1 tvg-id="test3" tvg-name="Test Channel 3" tvg-logo="https://via.placeholder.com/100x100/dc3545/ffffff?text=TC3" group-title="News",Test News Channel
+https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4
