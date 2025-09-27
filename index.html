@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPTV Web Player</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">📺 IPTV Player</h1>
+            <button class="settings-btn" id="settingsBtn">⚙️</button>
+        </header>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Настройки провайдера</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                
+                <form class="settings-form" id="settingsForm">
+                    <div class="provider-tabs">
+                        <button type="button" class="tab-btn active" data-provider="provider1">Провайдер 1</button>
+                        <button type="button" class="tab-btn" data-provider="provider2">Провайдер 2</button>
+                    </div>
+
+                    <div class="provider-content" id="provider1" style="display: block;">
+                        <div class="form-group">
+                            <label for="playlist1">Плейлист M3U8:</label>
+                            <input type="url" id="playlist1" placeholder="http://248on.com/x/eca5865e.m3u8">
+                        </div>
+                        <div class="form-group">
+                            <label for="vod1">VOD:</label>
+                            <input type="url" id="vod1" placeholder="http://cb-media1.com/smartup/eca5865e/index.m3u">
+                        </div>
+                        <div class="form-group">
+                            <label for="epg1">EPG:</label>
+                            <input type="url" id="epg1" placeholder="http://epg.g-cdn.app/xmltv.xml.gz">
+                        </div>
+                    </div>
+
+                    <div class="provider-content" id="provider2" style="display: none;">
+                        <div class="form-group">
+                            <label for="playlist2">Плейлист:</label>
+                            <input type="url" id="playlist2" placeholder="http://b13dbf713d06.goodstreem.org/playlists/...">
+                        </div>
+                        <div class="form-group">
+                            <label for="vportal2">VPortal:</label>
+                            <input type="url" id="vportal2" placeholder="http://4e4908dfc4ba.stremersons.net/api/v1/">
+                        </div>
+                        <div class="form-group">
+                            <label for="epg2">EPG:</label>
+                            <input type="url" id="epg2" placeholder="http://epg.it999.ru/epg2.xml.gz">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Загрузить плейлист</button>
+                        <button type="button" class="btn btn-secondary" id="clearSettings">Очистить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar with channels -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3>Каналы</h3>
+                    <input type="text" class="search-input" id="channelSearch" placeholder="Поиск каналов...">
+                </div>
+                <div class="channels-list" id="channelsList">
+                    <div class="no-playlist">
+                        <p>Нет загруженного плейлиста</p>
+                        <button class="btn btn-primary" id="openSettings">Добавить плейлист</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Video Player -->
+            <main class="player-container">
+                <div class="video-wrapper" id="videoWrapper">
+                    <video
+                        id="videoPlayer"
+                        class="video-js vjs-default-skin"
+                        controls
+                        preload="auto"
+                        width="100%"
+                        height="100%"
+                        data-setup="{}">
+                        <p class="vjs-no-js">
+                            Для просмотра видео включите JavaScript или обновите браузер.
+                        </p>
+                    </video>
+                </div>
+                
+                <!-- Channel Info -->
+                <div class="channel-info" id="channelInfo" style="display: none;">
+                    <div class="channel-details">
+                        <h2 class="channel-name" id="channelName">Канал не выбран</h2>
+                        <div class="channel-meta">
+                            <span class="channel-group" id="channelGroup"></span>
+                            <span class="channel-status" id="channelStatus"></span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Loading indicator -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Загрузка плейлиста...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/m3u-parser.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
